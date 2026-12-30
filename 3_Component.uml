@@ -1,0 +1,1006 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uml:Model xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmi:version="20131001" xmi:id="_model" name="PlatformOperator">
+  <packagedElement xmi:type="uml:Package" xmi:id="_e0001" name="1 Use cases">
+    <packagedElement xmi:type="uml:Actor" xmi:id="_e0002" name="Platform Operator" isAbstract="true" />
+    <packagedElement xmi:type="uml:Actor" xmi:id="_e0004" name="Tenant Manager">
+    <generalization xmi:type="uml:Generalization" xmi:id="_e0003" general="_e0002" />
+  </packagedElement>
+<packagedElement xmi:type="uml:Actor" xmi:id="_e0006" name="Billing Manager">
+      <generalization xmi:type="uml:Generalization" xmi:id="_e0005" general="_e0002" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Actor" xmi:id="_e0008" name="ML Engineer">
+      <generalization xmi:type="uml:Generalization" xmi:id="_e0007" general="_e0002" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Actor" xmi:id="_e0010" name="Security Administrator">
+      <generalization xmi:type="uml:Generalization" xmi:id="_e0009" general="_e0002" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Actor" xmi:id="_e0011" name="Cloud Infrastructure Provider" />
+    <packagedElement xmi:type="uml:Actor" xmi:id="_e0012" name="Enterprise Payment System" />
+    <packagedElement xmi:type="uml:Actor" xmi:id="_e0013" name="University Client" />
+    <packagedElement xmi:type="uml:Actor" xmi:id="_e0014" name="Scheduler" />
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0015" name="Platform Operator Subsystem" useCase="_e0016 _e0017 _e0018 _e0019 _e0020 _e0021 _e0022 _e0023 _e0024 _e0025 _e0026 _e0027 _e0028 _e0029 _e0030 _e0031 _e0032 _e0033 _e0034 _e0035 _e0036 _e0037 _e0038" />
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0016" name="Onboard New Tenant" subject="_e0015">
+      <extensionPoint xmi:type="uml:ExtensionPoint" xmi:id="_e0040" name="custom branding supplied" />
+      <extensionPoint xmi:type="uml:ExtensionPoint" xmi:id="_e0041" name="plan selected" />
+      <include xmi:type="uml:Include" xmi:id="_e0039" name="" addition="_e0017" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0017" name="Provision Tenant Resources" subject="_e0015" />
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0018" name="Configure Tenant Branding" subject="_e0015">
+      <extend xmi:type="uml:Extend" xmi:id="_e0042" name="" extendedCase="_e0016" extensionLocation="_e0040" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0019" name="Manage Tenant Lifecycle" isAbstract="true" subject="_e0015" />
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0020" name="Suspend / Resume Tenant" subject="_e0015">
+      <generalization xmi:type="uml:Generalization" xmi:id="_e0043" general="_e0019" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0021" name="Archive Tenant" subject="_e0015">
+      <generalization xmi:type="uml:Generalization" xmi:id="_e0044" general="_e0019" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0022" name="Purge Tenant Data" subject="_e0015">
+      <generalization xmi:type="uml:Generalization" xmi:id="_e0045" general="_e0019" />
+      <include xmi:type="uml:Include" xmi:id="_e0046" name="" addition="_e0023" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0023" name="Check Retention Policy" subject="_e0015" />
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0024" name="Manage Operator Roles &amp; Permissions" subject="_e0015" />
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0025" name="View Audit Log" subject="_e0015" />
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0026" name="Manage Subscription Plans" subject="_e0015" />
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0027" name="Assign Plan to Tenant" subject="_e0015">
+      <extend xmi:type="uml:Extend" xmi:id="_e0047" name="" extendedCase="_e0016" extensionLocation="_e0041" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0028" name="Meter Resource Usage" subject="_e0015" />
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0029" name="Generate Tenant Invoice" subject="_e0015">
+      <include xmi:type="uml:Include" xmi:id="_e0048" name="" addition="_e0030" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0030" name="Calculate Licence Charges" subject="_e0015" />
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0031" name="Deploy ML Model" subject="_e0015" />
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0032" name="Monitor Model Accuracy" subject="_e0015" />
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0033" name="Retrain ML Model" subject="_e0015">
+      <include xmi:type="uml:Include" xmi:id="_e0049" name="" addition="_e0035" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0034" name="Generate Cross-Tenant Benchmarks" subject="_e0015">
+      <include xmi:type="uml:Include" xmi:id="_e0050" name="" addition="_e0035" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0035" name="Anonymise Data" subject="_e0015" />
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0036" name="Send Platform Broadcast" subject="_e0015" />
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0037" name="Monitor System Health" subject="_e0015">
+      <extensionPoint xmi:type="uml:ExtensionPoint" xmi:id="_e0051" name="threshold breached" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_e0038" name="Raise Anomaly Alert" subject="_e0015">
+      <extend xmi:type="uml:Extend" xmi:id="_e0052" name="" extendedCase="_e0037" extensionLocation="_e0051" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0053" memberEnd="_e0055 _e0054">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0055" name="" type="_e0016" association="_a0053" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0054" name="" type="_e0004" association="_a0053" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0059" memberEnd="_e0061 _e0060">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0061" name="" type="_e0017" association="_a0059" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0060" name="" type="_e0011" association="_a0059" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0062" memberEnd="_e0064 _e0063">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0064" name="" type="_e0018" association="_a0062" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0063" name="" type="_e0004" association="_a0062" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0065" memberEnd="_e0067 _e0066">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0067" name="" type="_e0019" association="_a0065" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0066" name="" type="_e0004" association="_a0065" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0068" memberEnd="_e0070 _e0069">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0070" name="" type="_e0022" association="_a0068" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0069" name="" type="_e0011" association="_a0068" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0071" memberEnd="_e0073 _e0072">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0073" name="" type="_e0024" association="_a0071" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0072" name="" type="_e0010" association="_a0071" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0074" memberEnd="_e0076 _e0075">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0076" name="" type="_e0025" association="_a0074" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0075" name="" type="_e0010" association="_a0074" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0077" memberEnd="_e0079 _e0078">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0079" name="" type="_e0026" association="_a0077" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0078" name="" type="_e0006" association="_a0077" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0080" memberEnd="_e0082 _e0081">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0082" name="" type="_e0027" association="_a0080" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0081" name="" type="_e0006" association="_a0080" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0083" memberEnd="_e0085 _e0084">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0085" name="" type="_e0028" association="_a0083" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0084" name="" type="_e0014" association="_a0083" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0086" memberEnd="_e0088 _e0087">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0088" name="" type="_e0029" association="_a0086" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0087" name="" type="_e0014" association="_a0086" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0089" memberEnd="_e0091 _e0090">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0091" name="" type="_e0029" association="_a0089" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0090" name="" type="_e0006" association="_a0089" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0092" memberEnd="_e0094 _e0093">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0094" name="" type="_e0029" association="_a0092" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0093" name="" type="_e0012" association="_a0092" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0095" memberEnd="_e0097 _e0096">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0097" name="" type="_e0031" association="_a0095" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0096" name="" type="_e0008" association="_a0095" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0098" memberEnd="_e0100 _e0099">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0100" name="" type="_e0032" association="_a0098" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0099" name="" type="_e0008" association="_a0098" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0101" memberEnd="_e0103 _e0102">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0103" name="" type="_e0033" association="_a0101" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0102" name="" type="_e0008" association="_a0101" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0104" memberEnd="_e0106 _e0105">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0106" name="" type="_e0034" association="_a0104" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0105" name="" type="_e0004" association="_a0104" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0107" memberEnd="_e0109 _e0108">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0109" name="" type="_e0034" association="_a0107" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0108" name="" type="_e0013" association="_a0107" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0110" memberEnd="_e0112 _e0111">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0112" name="" type="_e0036" association="_a0110" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0111" name="" type="_e0002" association="_a0110" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0113" memberEnd="_e0115 _e0114">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0115" name="" type="_e0036" association="_a0113" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0114" name="" type="_e0013" association="_a0113" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0116" memberEnd="_e0118 _e0117">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0118" name="" type="_e0037" association="_a0116" />
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0117" name="" type="_e0002" association="_a0116" />
+    </packagedElement>
+    </packagedElement>
+  <packagedElement xmi:type="uml:Package" xmi:id="_e0122" name="2 Components">
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0136" name="ITenantProvisioning">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0127" name="provisionTenant" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0123" name="req" type="_e0124" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0125" name="return" type="_e0126" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0131" name="getJobStatus" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0128" name="jobId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0129" name="return" type="_e0130" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0135" name="retryJob" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0132" name="jobId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0133" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0158" name="ITenantRegistry">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0139" name="createTenant" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0137" name="req" type="_e0124" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0138" name="return" type="_e0126" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0143" name="getTenant" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0140" name="id" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0141" name="return" type="_e0142" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0146" name="updateStatus" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0144" name="id" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0145" name="status" type="_e0130" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0152" name="listTenants" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0147" name="filter" type="_e0148" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0149" name="return" type="_e0142" direction="return">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0150" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0151" value="*" />
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0157" name="changeLifecycle" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0153" name="id" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0154" name="action" type="_e0155" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0156" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0170" name="ITenantConfig">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0162" name="getBranding" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0159" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0160" name="return" type="_e0161" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0165" name="setBranding" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0163" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0164" name="cfg" type="_e0161" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0169" name="resolveTenant" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0166" name="subdomain" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0168" name="return" type="_e0126" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0183" name="IOperatorAccess">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0174" name="authorise" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0171" name="operatorId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0172" name="permission" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0173" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0178" name="assignRole" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0175" name="operatorId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0176" name="role" type="_e0177" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0182" name="listRoles" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0179" name="return" type="_e0177" direction="return">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0180" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0181" value="*" />
+        </ownedParameter>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0198" name="IAuditLog">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0186" name="record" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0184" name="event" type="_e0185" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0192" name="query" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0187" name="criteria" type="_e0188" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0189" name="return" type="_e0185" direction="return">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0190" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0191" value="*" />
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0197" name="verifyIntegrity" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0193" name="from" type="_e0194" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0195" name="to" type="_e0194" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0196" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0209" name="ISubscription">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0202" name="createPlan" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0199" name="plan" type="_e0200" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0201" name="return" type="_e0126" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0205" name="assignPlan" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0203" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0204" name="planId" type="_e0126" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0208" name="getPlan" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0206" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0207" name="return" type="_e0200" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0215" name="IFeatureEntitlement">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0214" name="isFeatureEnabled" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0210" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0211" name="feature" type="_e0212" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0213" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0223" name="IUsageRecording">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0222" name="recordUsage" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0216" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0217" name="metric" type="_e0218" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0219" name="qty" type="_e0220" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0221" name="at" type="_e0194" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0230" name="IUsageQuery">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0229" name="getUsage" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0224" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0225" name="period" type="_e0226" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0227" name="return" type="_e0228" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0241" name="IPlatformBilling">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0235" name="generateInvoice" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0231" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0232" name="period" type="_e0226" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0233" name="return" type="_e0234" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0240" name="getInvoices" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0236" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0237" name="return" type="_e0234" direction="return">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0238" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0239" value="*" />
+        </ownedParameter>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0253" name="IModelRegistry">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0244" name="deployModel" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0242" name="model" type="_e0243" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0248" name="getActiveModel" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0245" name="type" type="_e0246" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0247" name="return" type="_e0243" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0252" name="getAccuracy" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0249" name="modelId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0250" name="return" type="_e0251" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0261" name="IModelFeedback">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0257" name="submitEdgeCase" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0254" name="type" type="_e0246" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0255" name="sample" type="_e0256" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0260" name="triggerRetraining" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0258" name="type" type="_e0246" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0259" name="return" type="_e0126" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0267" name="IBenchmarking">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0266" name="getBenchmark" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0262" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0263" name="metric" type="_e0218" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0264" name="return" type="_e0265" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0279" name="IPlatformBroadcast">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0278" name="broadcast" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0268" name="msg" type="_e0269" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0270" name="targets" type="_e0126">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0271" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0272" value="*" />
+        </ownedParameter>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0273" name="channels" type="_e0274">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0275" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0276" value="*" />
+        </ownedParameter>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0277" name="return" type="_e0126" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0291" name="IHealthMonitoring">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0283" name="getHealth" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0280" name="service" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0281" name="return" type="_e0282" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0287" name="getSlaReport" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0284" name="period" type="_e0226" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0285" name="return" type="_e0286" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0290" name="setAlertRule" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0288" name="rule" type="_e0289" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0305" name="INotification">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0295" name="sendNotification" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0292" name="recipientID" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0293" name="message" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0294" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0300" name="sendEmail" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0296" name="recipientID" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0297" name="subject" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0298" name="message" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0299" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0304" name="broadcastAlert" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0301" name="locationID" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0302" name="message" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0303" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0311" name="IOperationalMetrics">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0310" name="getMetrics" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0306" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0307" name="period" type="_e0226" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0308" name="return" type="_e0309" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0333" name="ICloudInfrastructure">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0315" name="createSchema" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0312" name="name" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0313" name="region" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0314" name="return" type="_e0167" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0321" name="createNamespace" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0316" name="name" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0317" name="cpu" type="_e0318" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0319" name="memGb" type="_e0318" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0320" name="return" type="_e0167" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0326" name="createBucket" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0322" name="name" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0323" name="region" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0324" name="keyId" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0325" name="return" type="_e0167" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0329" name="createKey" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0327" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0328" name="return" type="_e0167" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0332" name="deleteResource" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0330" name="id" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0331" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0339" name="ICloudTelemetry">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0338" name="getMetrics" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0334" name="service" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0335" name="period" type="_e0226" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0336" name="return" type="_e0337" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0348" name="IEnterprisePayment">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0343" name="submitInvoice" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0340" name="invoice" type="_e0234" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0341" name="return" type="_e0342" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0347" name="getPaymentStatus" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0344" name="ref" type="_e0342" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0345" name="return" type="_e0346" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0349" name="IOperatorAPI" />
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0350" name="Operator Console" />
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0351" name="Tenant Provisioning Service">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0352" client="_e0351" supplier="_e0136" contract="_e0136" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0353" name="Tenant Management Service">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0354" client="_e0353" supplier="_e0158" contract="_e0158" />
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0355" client="_e0353" supplier="_e0170" contract="_e0170" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0356" name="Operator Access Service">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0357" client="_e0356" supplier="_e0183" contract="_e0183" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0358" name="Audit Log Service">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0359" client="_e0358" supplier="_e0198" contract="_e0198" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0360" name="Subscription &amp; Licensing Service">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0361" client="_e0360" supplier="_e0209" contract="_e0209" />
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0362" client="_e0360" supplier="_e0215" contract="_e0215" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0363" name="Usage Metering Service">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0364" client="_e0363" supplier="_e0223" contract="_e0223" />
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0365" client="_e0363" supplier="_e0230" contract="_e0230" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0366" name="Platform Billing Service">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0367" client="_e0366" supplier="_e0241" contract="_e0241" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0368" name="ML Model Management Service">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0369" client="_e0368" supplier="_e0253" contract="_e0253" />
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0370" client="_e0368" supplier="_e0261" contract="_e0261" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0371" name="Benchmarking Service">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0372" client="_e0371" supplier="_e0267" contract="_e0267" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0373" name="Platform Broadcast Service">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0374" client="_e0373" supplier="_e0279" contract="_e0279" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0375" name="Health Monitoring Service">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0376" client="_e0375" supplier="_e0291" contract="_e0291" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0377" name="API Gateway">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0378" client="_e0377" supplier="_e0349" contract="_e0349" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0379" name="Notification Service">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0380" client="_e0379" supplier="_e0305" contract="_e0305" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0381" name="Cloud Infrastructure Provider">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0382" client="_e0381" supplier="_e0333" contract="_e0333" />
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0383" client="_e0381" supplier="_e0339" contract="_e0339" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0384" name="Enterprise Payment System">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0385" client="_e0384" supplier="_e0348" contract="_e0348" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_e0386" name="Accommodation Office Subsystem">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0387" client="_e0386" supplier="_e0311" contract="_e0311" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0388" client="_e0350" supplier="_e0349" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0389" client="_e0351" supplier="_e0183" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0390" client="_e0351" supplier="_e0158" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0391" client="_e0351" supplier="_e0170" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0392" client="_e0351" supplier="_e0333" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0393" client="_e0351" supplier="_e0198" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0394" client="_e0351" supplier="_e0305" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0395" client="_e0353" supplier="_e0198" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0396" client="_e0353" supplier="_e0333" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0397" client="_e0356" supplier="_e0198" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0398" client="_e0360" supplier="_e0158" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0399" client="_e0366" supplier="_e0230" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0400" client="_e0366" supplier="_e0209" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0401" client="_e0366" supplier="_e0348" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0402" client="_e0368" supplier="_e0198" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0403" client="_e0371" supplier="_e0311" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0404" client="_e0371" supplier="_e0158" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0405" client="_e0373" supplier="_e0158" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0406" client="_e0373" supplier="_e0305" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0407" client="_e0375" supplier="_e0339" />
+    <packagedElement xmi:type="uml:Usage" xmi:id="_e0408" client="_e0375" supplier="_e0305" />
+  </packagedElement>
+  <packagedElement xmi:type="uml:Package" xmi:id="_e0409" name="3 Classes">
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0425" name="ProvisioningController">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0410" name="validator" visibility="private" type="_e0411" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0412" name="orchestrator" visibility="private" type="_e0413" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0414" name="access" visibility="private" type="_e0415" />
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0426" client="_e0425" supplier="_e0136" contract="_e0136" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0418" name="provisionTenant" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0416" name="req" type="_e0124" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0417" name="return" type="_e0126" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0421" name="getJobStatus" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0419" name="jobId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0420" name="return" type="_e0130" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0424" name="retryJob" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0422" name="jobId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0423" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0411" name="RequestValidator">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0427" name="reservedSubdomains" visibility="private" type="_e0167">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0428" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0429" value="*" />
+      </ownedAttribute>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0433" name="validate" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0430" name="req" type="_e0124" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0431" name="return" type="_e0432" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0436" name="isSubdomainAvailable" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0434" name="s" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0435" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0124" name="TenantOnboardingRequest">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0437" name="requestId" visibility="public" type="_e0126" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0438" name="universityName" visibility="public" type="_e0167" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0439" name="subdomain" visibility="public" type="_e0167" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0440" name="planTier" visibility="public" type="_e0441" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0442" name="region" visibility="public" type="_e0167" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0443" name="leadContactEmail" visibility="public" type="_e0167" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0445" name="hasBranding" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0444" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0161" name="BrandingConfig">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0446" name="logoUrl" visibility="public" type="_e0167" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0447" name="primaryColour" visibility="public" type="_e0167" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0448" name="fontFamily" visibility="public" type="_e0167" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0450" name="isValid" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0449" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0432" name="ValidationResult">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0451" name="valid" visibility="public" type="_e0134" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0452" name="errors" visibility="public" type="_e0167">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0453" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0454" value="*" />
+      </ownedAttribute>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0456" name="addError" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0455" name="msg" type="_e0167" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0413" name="OnboardingOrchestrator">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0458" name="maxRetries" visibility="private" type="_e0318">
+        <defaultValue xmi:type="uml:LiteralInteger" xmi:id="_e0457" value="3" />
+      </ownedAttribute>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0462" name="startJob" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0459" name="req" type="_e0124" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0460" name="return" type="_e0461" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0464" name="executeJob" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0463" name="job" type="_e0461" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0465" name="resumeIncompleteJobs" visibility="public" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0471" name="runWithRetry" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0466" name="step" type="_e0467" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0468" name="job" type="_e0461" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0469" name="return" type="_e0470" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0473" name="rollback" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0472" name="job" type="_e0461" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0475" name="activate" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0474" name="job" type="_e0461" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0461" name="ProvisioningJob">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0476" name="jobId" visibility="public" type="_e0126" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0477" name="tenantId" visibility="public" type="_e0126" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0478" name="status" visibility="public" type="_e0130" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0479" name="startedAt" visibility="public" type="_e0194" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0480" name="completedAt" visibility="public" type="_e0194">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0481" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0482" value="1" />
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0483" name="failureReason" visibility="public" type="_e0167">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0484" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0485" value="1" />
+      </ownedAttribute>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0487" name="addResult" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0486" name="r" type="_e0470" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0489" name="allSucceeded" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0488" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0493" name="completedSteps" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0490" name="return" type="_e0470" direction="return">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0491" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0492" value="*" />
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0495" name="setStatus" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0494" name="s" type="_e0130" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0470" name="StepResult">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0496" name="stepName" visibility="public" type="_e0167" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0497" name="success" visibility="public" type="_e0134" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0498" name="resourceId" visibility="public" type="_e0167">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0499" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0500" value="1" />
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0501" name="errorCode" visibility="public" type="_e0167">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0502" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0503" value="1" />
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0504" name="attempts" visibility="public" type="_e0318" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0511" name="ResourceAllocation">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0505" name="schemaId" visibility="public" type="_e0167" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0506" name="namespaceId" visibility="public" type="_e0167" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0507" name="bucketId" visibility="public" type="_e0167" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0508" name="encryptionKeyId" visibility="public" type="_e0167" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0510" name="isComplete" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0509" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0467" name="ProvisioningStep" isAbstract="true">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0512" name="name" visibility="protected" type="_e0167" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0513" name="cloud" visibility="protected" type="_e0514" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0517" name="execute" visibility="public" isAbstract="true">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0515" name="job" type="_e0461" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0516" name="return" type="_e0470" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0519" name="compensate" visibility="public" isAbstract="true">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0518" name="job" type="_e0461" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0527" name="DatabaseSchemaStep">
+      <generalization xmi:type="uml:Generalization" xmi:id="_e0520" general="_e0467" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0521" name="schemaPrefix" visibility="private" type="_e0167" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0524" name="execute" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0522" name="job" type="_e0461" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0523" name="return" type="_e0470" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0526" name="compensate" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0525" name="job" type="_e0461" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0536" name="ContainerNamespaceStep">
+      <generalization xmi:type="uml:Generalization" xmi:id="_e0528" general="_e0467" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0529" name="cpuQuota" visibility="private" type="_e0318" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0530" name="memoryQuotaGb" visibility="private" type="_e0318" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0533" name="execute" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0531" name="job" type="_e0461" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0532" name="return" type="_e0470" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0535" name="compensate" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0534" name="job" type="_e0461" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0544" name="StorageBucketStep">
+      <generalization xmi:type="uml:Generalization" xmi:id="_e0537" general="_e0467" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0538" name="quotaGb" visibility="private" type="_e0318" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0541" name="execute" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0539" name="job" type="_e0461" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0540" name="return" type="_e0470" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0543" name="compensate" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0542" name="job" type="_e0461" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0553" name="BrandingStep">
+      <generalization xmi:type="uml:Generalization" xmi:id="_e0545" general="_e0467" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0546" name="config" visibility="private" type="_e0547" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0550" name="execute" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0548" name="job" type="_e0461" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0549" name="return" type="_e0470" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0552" name="compensate" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0551" name="job" type="_e0461" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0559" name="TenantAdminCredentials">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0554" name="username" visibility="public" type="_e0167" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0555" name="oneTimeLink" visibility="private" type="_e0167" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0556" name="expiresAt" visibility="public" type="_e0194" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0560" name="generate" visibility="public" isStatic="true">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0557" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0558" name="return" type="_e0559" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_e0570" name="IProvisioningJobRepository">
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0562" name="save" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0561" name="job" type="_e0461" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0565" name="findById" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0563" name="id" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0564" name="return" type="_e0461" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0569" name="findIncomplete" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0566" name="return" type="_e0461" direction="return">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0567" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0568" value="*" />
+        </ownedParameter>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0581" name="ProvisioningJobRepository">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0571" name="dataSource" visibility="private" type="_e0167" />
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_e0582" client="_e0581" supplier="_e0570" contract="_e0570" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0573" name="save" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0572" name="job" type="_e0461" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0576" name="findById" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0574" name="id" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0575" name="return" type="_e0461" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0580" name="findIncomplete" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0577" name="return" type="_e0461" direction="return">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0578" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0579" value="*" />
+        </ownedParameter>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0514" name="CloudProviderAdapter">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0583" name="endpoint" visibility="private" type="_e0167" />
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0585" name="timeoutSec" visibility="private" type="_e0318">
+        <defaultValue xmi:type="uml:LiteralInteger" xmi:id="_e0584" value="30" />
+      </ownedAttribute>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0589" name="createSchema" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0586" name="name" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0587" name="region" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0588" name="return" type="_e0167" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0594" name="createNamespace" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0590" name="name" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0591" name="cpu" type="_e0318" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0592" name="mem" type="_e0318" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0593" name="return" type="_e0167" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0599" name="createBucket" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0595" name="name" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0596" name="region" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0597" name="keyId" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0598" name="return" type="_e0167" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0602" name="createKey" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0600" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0601" name="return" type="_e0167" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0605" name="deleteResource" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0603" name="id" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0604" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0613" name="TenantRegistryClient">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0606" name="baseUrl" visibility="private" type="_e0167" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0609" name="createTenant" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0607" name="req" type="_e0124" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0608" name="return" type="_e0126" direction="return" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0612" name="updateStatus" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0610" name="id" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0611" name="s" type="_e0130" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0547" name="TenantConfigClient">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0614" name="baseUrl" visibility="private" type="_e0167" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0617" name="setBranding" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0615" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0616" name="cfg" type="_e0161" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0623" name="AuditPublisher">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0618" name="serviceName" visibility="private" type="_e0167" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0622" name="publish" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0619" name="action" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0620" name="tenantId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0621" name="operatorId" type="_e0126" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0631" name="NotificationClient">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0624" name="baseUrl" visibility="private" type="_e0167" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0627" name="notifyOperator" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0625" name="jobId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0626" name="msg" type="_e0167" />
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0630" name="sendCredentials" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0628" name="email" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0629" name="c" type="_e0559" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_e0415" name="OperatorAccessClient">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="_e0632" name="baseUrl" visibility="private" type="_e0167" />
+      <ownedOperation xmi:type="uml:Operation" xmi:id="_e0636" name="authorise" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0633" name="operatorId" type="_e0126" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0634" name="permission" type="_e0167" />
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="_e0635" name="return" type="_e0134" direction="return" />
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Enumeration" xmi:id="_e0130" name="JobStatus">
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_e0637" name="REQUESTED" />
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_e0638" name="PROVISIONING" />
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_e0639" name="ACTIVE" />
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_e0640" name="FAILED" />
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_e0641" name="ROLLED_BACK" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Enumeration" xmi:id="_e0441" name="PlanTier">
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_e0642" name="STANDARD" />
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_e0643" name="PROFESSIONAL" />
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_e0644" name="ENTERPRISE" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0645" memberEnd="_e0647 _e0646" navigableOwnedEnd="_e0647">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0647" name="" type="_e0411" association="_a0645">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0648" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0649" value="1" />
+      </ownedEnd>
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0646" name="" type="_e0425" association="_a0645">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0650" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0651" value="1" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0652" memberEnd="_e0654 _e0653" navigableOwnedEnd="_e0654">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0654" name="" type="_e0413" association="_a0652">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0655" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0656" value="1" />
+      </ownedEnd>
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0653" name="" type="_e0425" association="_a0652">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0657" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0658" value="1" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0659" memberEnd="_e0661 _e0660" navigableOwnedEnd="_e0661">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0661" name="" type="_e0415" association="_a0659">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0662" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0663" value="1" />
+      </ownedEnd>
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0660" name="" type="_e0425" association="_a0659">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0664" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0665" value="1" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0666" memberEnd="_e0668 _e0667" navigableOwnedEnd="_e0668">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0668" name="" type="_e0161" aggregation="composite" association="_a0666">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0669" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0670" value="1" />
+      </ownedEnd>
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0667" name="" type="_e0124" association="_a0666">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0671" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0672" value="1" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0673" memberEnd="_e0675 _e0674" navigableOwnedEnd="_e0675">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0675" name="steps" type="_e0467" isOrdered="true" aggregation="shared" association="_a0673">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0676" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0677" value="*" />
+      </ownedEnd>
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0674" name="" type="_e0413" association="_a0673">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0678" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0679" value="1" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0680" memberEnd="_e0682 _e0681" navigableOwnedEnd="_e0682">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0682" name="results" type="_e0470" aggregation="composite" association="_a0680">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0683" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0684" value="*" />
+      </ownedEnd>
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0681" name="" type="_e0461" association="_a0680">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0685" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0686" value="1" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0687" memberEnd="_e0689 _e0688" navigableOwnedEnd="_e0689">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0689" name="" type="_e0511" aggregation="composite" association="_a0687">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0690" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0691" value="1" />
+      </ownedEnd>
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0688" name="" type="_e0461" association="_a0687">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0692" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0693" value="1" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0694" memberEnd="_e0696 _e0695" navigableOwnedEnd="_e0696">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0696" name="" type="_e0124" association="_a0694">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0697" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0698" value="1" />
+      </ownedEnd>
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0695" name="" type="_e0461" association="_a0694">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0699" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0700" value="1" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0701" name="manages" memberEnd="_e0703 _e0702" navigableOwnedEnd="_e0703">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0703" name="" type="_e0461" association="_a0701">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0704" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0705" value="*" />
+      </ownedEnd>
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0702" name="" type="_e0413" association="_a0701">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0706" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0707" value="1" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0708" memberEnd="_e0710 _e0709" navigableOwnedEnd="_e0710">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0710" name="" type="_e0570" association="_a0708">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0711" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0712" value="1" />
+      </ownedEnd>
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0709" name="" type="_e0413" association="_a0708">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0713" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0714" value="1" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0715" memberEnd="_e0717 _e0716" navigableOwnedEnd="_e0717">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0717" name="" type="_e0613" association="_a0715">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0718" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0719" value="1" />
+      </ownedEnd>
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0716" name="" type="_e0413" association="_a0715">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0720" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0721" value="1" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0722" memberEnd="_e0724 _e0723" navigableOwnedEnd="_e0724">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0724" name="" type="_e0623" association="_a0722">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0725" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0726" value="1" />
+      </ownedEnd>
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0723" name="" type="_e0413" association="_a0722">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0727" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0728" value="1" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0729" memberEnd="_e0731 _e0730" navigableOwnedEnd="_e0731">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0731" name="" type="_e0631" association="_a0729">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0732" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0733" value="1" />
+      </ownedEnd>
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0730" name="" type="_e0413" association="_a0729">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0734" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0735" value="1" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0736" memberEnd="_e0738 _e0737" navigableOwnedEnd="_e0738">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0738" name="" type="_e0514" association="_a0736">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0739" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0740" value="1" />
+      </ownedEnd>
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0737" name="" type="_e0467" association="_a0736">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0741" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0742" value="*" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_a0743" memberEnd="_e0745 _e0744" navigableOwnedEnd="_e0745">
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0745" name="" type="_e0547" association="_a0743">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0746" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0747" value="1" />
+      </ownedEnd>
+      <ownedEnd xmi:type="uml:Property" xmi:id="_e0744" name="" type="_e0553" association="_a0743">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_e0748" value="1" />
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_e0749" value="1" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="_e0750" name="create" client="_e0413" supplier="_e0559" />
+    <packagedElement xmi:type="uml:Dependency" xmi:id="_e0751" name="create" client="_e0411" supplier="_e0432" />
+  </packagedElement>
+  <packagedElement xmi:type="uml:Package" xmi:id="_e0752" name="4 Types">
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0251" name="AccuracyReport" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0289" name="AlertRule" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0256" name="AnonymisedSample" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0185" name="AuditEvent" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0188" name="AuditQuery" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0265" name="BenchmarkReport" />
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="_e0134" name="Boolean" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0274" name="Channel" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0226" name="DateRange" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0194" name="DateTime" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0220" name="Decimal" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0212" name="FeatureCode" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0282" name="HealthStatus" />
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="_e0318" name="Integer" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0234" name="Invoice" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0155" name="LifecycleAction" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0269" name="Message" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0218" name="MetricType" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0246" name="ModelType" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0243" name="ModelVersion" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0309" name="OperationalMetrics" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0342" name="PaymentRef" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0346" name="PaymentStatus" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0177" name="Role" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0286" name="SlaReport" />
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="_e0167" name="String" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0200" name="SubscriptionPlan" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0337" name="TelemetryReport" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0142" name="Tenant" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0148" name="TenantFilter" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0126" name="UUID" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="_e0228" name="UsageSummary" />
+  </packagedElement>
+  </uml:Model>
